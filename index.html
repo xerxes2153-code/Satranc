@@ -1357,10 +1357,10 @@ async function akFlush(){const url=String(LS.get('akUrl','')).replace(/\/+$/,'')
   finally{AK.state.sending=false;AK.state.pending=await akCount();akRender();
     const req=AK.again;AK.again=false;if((again||req)&&AK.state.pending)akFlush()}}
 async function akInit(){AK.db=await akOpen();if(!AK.db)AK.storage=false;AK.state.pending=await akCount();
-  const u=$('akUrlIn');if(u){u.value=LS.get('akUrl','');u.onchange=()=>{LS.set('akUrl',u.value.trim().replace(/\/+$/,''));u.value=akBase();akRender();akFlush();loadKoc()}}
+  const u=$('akUrlIn');if(u){u.value=LS.get('akUrl','');u.oninput=()=>{LS.set('akUrl',u.value.trim().replace(/\/+$/,''));akRender()};/* iPhone'da change gelmeyebilir: yazarken de kaydet */u.onchange=()=>{LS.set('akUrl',u.value.trim().replace(/\/+$/,''));u.value=akBase();akRender();akFlush();loadKoc()}}
   const c=$('akCode');if(c)c.value=LS.get('akKey','');
   $('akGen').onclick=()=>{if(LS.get('akKey','')&&!confirm('Bu telefonun kayıtlı bir cihaz kodu var. Yenisini oluşturursan Cloudflare\'deki kodu da değiştirmen gerekir; yoksa cevaplar gönderilemez. Devam edilsin mi?'))return;const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',b=crypto.getRandomValues(new Uint8Array(32));
-    const k=Array.from(b,x=>A[x%A.length]).join('');LS.set('akKey',k);$('akCode').value=k;$('akMsg').textContent='Yeni kod oluştu. Cloudflare\'de DEVICE_KEYS alanına ekle; eski kod artık bu telefonda kullanılmıyor.';akRender()};
+    const k=Array.from(b,x=>A[x%A.length]).join('');LS.set('akKey',k);$('akCode').value=k;const uu=$('akUrlIn');if(uu&&uu.value.trim())LS.set('akUrl',uu.value.trim().replace(/\/+$/,''));$('akMsg').textContent='Yeni kod oluştu. Cloudflare\'de DEVICE_KEYS alanına ekle; eski kod artık bu telefonda kullanılmıyor.';akRender();loadKoc()};
   $('akCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('akCode').value);$('akMsg').textContent='Kopyalandı.'}catch(e){$('akCode').select();$('akMsg').textContent='Seçildi, kopyala.'}};
   addEventListener('online',()=>akFlush());setInterval(()=>{if(AK.state.pending)akFlush()},60000);
   AK.ready=true;akRender();akFlush()}
