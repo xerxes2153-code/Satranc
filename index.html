@@ -468,7 +468,7 @@ details.card summary::after{content:'+';color:var(--mute)}details.card[open] sum
 #akd h3{font-size:14px;margin:14px 0 6px;color:var(--mute);font-weight:600}#akd table{width:100%;border-collapse:collapse;font-size:13px}#akd td,#akd th{padding:5px 4px;text-align:right;border-top:1px solid var(--line)}#akd th{color:var(--mute);font-weight:500}#akd td:first-child,#akd th:first-child{text-align:left}
 #akd .ch{position:relative}#akd .ch svg{width:100%;height:auto;display:block;touch-action:none}#akd .tip{position:absolute;top:0;font-size:12px;background:var(--card2);border-radius:8px;padding:3px 7px;pointer-events:none;white-space:nowrap}
 #akd .rv{margin-top:8px;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--acc);color:#14210a;font-weight:700;font-size:15px}
-#koc li.rv{border-left:3px solid var(--acc);padding-left:8px}#koc .dn{font-size:12px;color:var(--acc);margin-left:6px}
+#koc button.bitti{background:var(--card2);color:var(--acc)}#koc li.rv{border-left:3px solid var(--acc);padding-left:8px}#koc .dn{font-size:12px;color:var(--acc);margin-left:6px}
 </style>
 <section id="vPlan" class="view" hidden>
  <p id="akSync" class="aks" role="status" aria-live="polite"></p>
@@ -1490,7 +1490,7 @@ function renderKoc(){const el=$('koc');if(!el)return;renderAkd();if(!KOC||!KOC.p
   <p class="km">${p.date&&p.date!==td?esc(p.date.split('-').reverse().join('.'))+' · ':''}${p.light?'Hafif gün · ':''}Odak: ${(p.focus||[]).map(k=>SKN[k]||esc(k)).join(', ')}</p>
   ${KOC.s&&KOC.s.ok===false?'<p class="kw">Ajanlar bu gece güncelleyemedi, dünkü program gösteriliyor.</p>':''}
   <div class="kd" role="group" aria-label="Bugün ne kadar vaktin var">${['20','45','90'].map(x=>`<button data-dur="${x}" aria-pressed="${x===d}">${x} dk</button>`).join('')}</div>
-  <ol>${pl.map((b,i)=>{const dd=akDoneToday(),n=(b.ids||[]).length,k=b.kind==='coords'?Math.min(1,dd.filter(x=>x.t==='koordinat').length):dd.filter(x=>(b.ids||[]).includes(x.ex)).length;return `<li${b.review?' class="rv"':''}><div><b>${esc(b.title)}</b><span class="mn">${+b.minutes||0} dk</span>${n||b.kind==='coords'?`<span class="dn">${k}/${n||1}</span>`:''}<p>${esc(b.why)}</p></div>${KBTN[b.kind]&&(!['own','hang'].includes(b.kind)||(b.ids||[]).length)?`<button data-b="${i}">${KBTN[b.kind]}</button>`:''}</li>`}).join('')}</ol>
+  <ol>${pl.map((b,i)=>{const dd=akDoneToday(),n=(b.ids||[]).length,k=b.kind==='coords'?Math.min(1,dd.filter(x=>x.t==='koordinat').length):dd.filter(x=>(b.ids||[]).includes(x.ex)).length;return `<li${b.review?' class="rv"':''}><div><b>${esc(b.title)}</b><span class="mn">${+b.minutes||0} dk</span>${n||b.kind==='coords'?`<span class="dn">${k}/${n||1}</span>`:''}<p>${esc(b.why)}</p></div>${KBTN[b.kind]&&(!['own','hang'].includes(b.kind)||(b.ids||[]).length)?`<button data-b="${i}"${['own','hang'].includes(b.kind)&&n&&k>=n?' class="bitti" aria-label="Blok bitti"':''}>${['own','hang'].includes(b.kind)&&n&&k>=n?'Bitti ✓':KBTN[b.kind]}</button>`:''}</li>`}).join('')}</ol>
   ${ch.length?`<p class="kr">Geçen haftaya göre: ${ch.map(([k,v])=>`${SKN[k]||esc(k)} ${v>0?'+':''}${v}`).join(' · ')}</p>`:''}`}
 function kocGo(b){if(!b)return;if(b.kind==='hang')return startHang(b.ids);if(b.kind==='coords')return startCrd(b.variant||'square');if(b.kind==='own')startOwn(b.ids);else if(b.kind==='puz')startPuzzle();else if(b.kind==='lesson')startLesson(nextLesson());else if(b.kind==='opening'){showTab('play');openMenu(true)}}
 $('koc').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
