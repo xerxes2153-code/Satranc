@@ -1459,7 +1459,7 @@ function applyPersonal(p){if(!p||typeof p!=='object')return;const own=Array.isAr
 window.PERST={own:()=>OWN0,rep:()=>OP.filter(o=>o.r).length};// test kancası
 async function loadKoc(){const g=async n=>{const r=await fetch('data/'+n,{cache:'no-store'});if(!r.ok)throw new Error(n);return r.json()};
   const url=String(LS.get('akUrl','')).replace(/\/+$/,''),key=LS.get('akKey','');
-  if(url&&key){try{let r;try{r=await fetch(url+'/program',{headers:{Authorization:'Bearer '+key},cache:'no-store'})}catch(e){throw new Error('bağlantı kurulamadı: ağ yok ya da Worker adresi/ALLOWED_ORIGIN yanlış')}if(!r.ok){let m='';try{m=(await r.json()).error||''}catch(e){}throw new Error((m||'Worker hatası')+' ('+r.status+')')}
+  if(url&&key){try{let r;try{r=await fetch(url+'/program',{headers:{Authorization:'Bearer '+key},cache:'no-store'})}catch(e){throw new Error(navigator.onLine===false?'internet yok':'bağlantı kurulamadı: Worker adresi ya da ALLOWED_ORIGIN yanlış olabilir')}if(!r.ok){let m='';try{m=(await r.json()).error||''}catch(e){}throw new Error((m||'Worker hatası')+' ('+r.status+')')}
       const j=await r.json();if(!j.program||!j.program.plans)throw new Error('program');
       KOC={p:j.program,ex:j.exercises||[],s:j.status,rep:j.report,mem:j.memory,skills:j.skills,hist:j.history,pers:j.personal||null};LS.set('koc',KOC);applyPersonal(KOC.pers);AK.state.program='ok';AK.state.progErr=''}
     catch(e){AK.state.program='fail';AK.state.progErr=String(e&&e.message||e)}
