@@ -1319,12 +1319,13 @@ function akWarn(on){const msg='Son cevabın bu cihazda kaydedilemedi ve kaybolab
     t.innerHTML='<span></span><button aria-label="Kapat" style="position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:transparent;color:#fff;font-size:18px">×</button>';
     t.querySelector('button').onclick=()=>{t.hidden=true};document.body.appendChild(t)}
   if(t){t.hidden=!on;if(on)t.querySelector('span').textContent=msg}}
-function akRender(){const el=$('akSync');if(!el)return;const st=AK.state,url=LS.get('akUrl',''),key=LS.get('akKey','');
+function akBase(){return String(LS.get('akUrl','')||'').trim().replace(/\/+$/,'')}/* sondaki / yüzünden //program olmasın (gerçek iPhone denemesinde bulundu) */
+function akRender(){const el=$('akSync');if(!el)return;const st=AK.state,url=akBase(),key=LS.get('akKey','');
   const hm=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});let t,c='';
   if(!AK.storage){t='Cevaplar bu cihazda kaydedilemiyor';c='bad'}
   else if(!url||!key){t=`Kurulum gerekli (Ayarlar › Akademi bağlantısı) · Bekleyen: ${st.pending}`;c='warn'}
   else{t=`Bekleyen: ${st.pending} · Son gönderim: ${st.last?hm(st.last):'henüz yok'}`;if(st.error){t+=' · '+st.error;c='warn'}}
-  if(st.program==='fail'){t+=' · Akademiye ulaşılamadı, son program gösteriliyor';c=c||'warn'}
+  if(st.program==='fail'){t+=' · Akademiye ulaşılamadı'+(st.progErr?' ('+st.progErr+')':'')+', son program gösteriliyor';c=c||'warn'}
   el.textContent=t;el.className='aks'+(c?' '+c:'')}
 async function rec(a){const r={uid:akUid(),ex:String(a.ex||'-'),type:a.type,theme:a.theme??null,fen:a.fen??null,at:Date.now(),result:a.result,
     tries:Math.max(0,Math.min(50,a.tries|0)),ms:Math.max(0,Math.min(36e5,Math.round(a.ms||0))),reason:a.reason??null,fresh:false,move:a.move??null,v:2};
@@ -1356,7 +1357,7 @@ async function akFlush(){const url=String(LS.get('akUrl','')).replace(/\/+$/,'')
   finally{AK.state.sending=false;AK.state.pending=await akCount();akRender();
     const req=AK.again;AK.again=false;if((again||req)&&AK.state.pending)akFlush()}}
 async function akInit(){AK.db=await akOpen();if(!AK.db)AK.storage=false;AK.state.pending=await akCount();
-  const u=$('akUrlIn');if(u){u.value=LS.get('akUrl','');u.onchange=()=>{LS.set('akUrl',u.value.trim());akRender();akFlush();loadKoc()}}
+  const u=$('akUrlIn');if(u){u.value=LS.get('akUrl','');u.onchange=()=>{LS.set('akUrl',u.value.trim().replace(/\/+$/,''));u.value=akBase();akRender();akFlush();loadKoc()}}
   const c=$('akCode');if(c)c.value=LS.get('akKey','');
   $('akGen').onclick=()=>{if(LS.get('akKey','')&&!confirm('Bu telefonun kayıtlı bir cihaz kodu var. Yenisini oluşturursan Cloudflare\'deki kodu da değiştirmen gerekir; yoksa cevaplar gönderilemez. Devam edilsin mi?'))return;const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',b=crypto.getRandomValues(new Uint8Array(32));
     const k=Array.from(b,x=>A[x%A.length]).join('');LS.set('akKey',k);$('akCode').value=k;$('akMsg').textContent='Yeni kod oluştu. Cloudflare\'de DEVICE_KEYS alanına ekle; eski kod artık bu telefonda kullanılmıyor.';akRender()};
@@ -1458,10 +1459,10 @@ function applyPersonal(p){if(!p||typeof p!=='object')return;const own=Array.isAr
 window.PERST={own:()=>OWN0,rep:()=>OP.filter(o=>o.r).length};// test kancası
 async function loadKoc(){const g=async n=>{const r=await fetch('data/'+n,{cache:'no-store'});if(!r.ok)throw new Error(n);return r.json()};
   const url=String(LS.get('akUrl','')).replace(/\/+$/,''),key=LS.get('akKey','');
-  if(url&&key){try{const r=await fetch(url+'/program',{headers:{Authorization:'Bearer '+key},cache:'no-store'});if(!r.ok)throw new Error(r.status);
+  if(url&&key){try{let r;try{r=await fetch(url+'/program',{headers:{Authorization:'Bearer '+key},cache:'no-store'})}catch(e){throw new Error('bağlantı kurulamadı: ağ yok ya da Worker adresi/ALLOWED_ORIGIN yanlış')}if(!r.ok){let m='';try{m=(await r.json()).error||''}catch(e){}throw new Error((m||'Worker hatası')+' ('+r.status+')')}
       const j=await r.json();if(!j.program||!j.program.plans)throw new Error('program');
-      KOC={p:j.program,ex:j.exercises||[],s:j.status,rep:j.report,mem:j.memory,skills:j.skills,hist:j.history,pers:j.personal||null};LS.set('koc',KOC);applyPersonal(KOC.pers);AK.state.program='ok'}
-    catch(e){AK.state.program='fail'}
+      KOC={p:j.program,ex:j.exercises||[],s:j.status,rep:j.report,mem:j.memory,skills:j.skills,hist:j.history,pers:j.personal||null};LS.set('koc',KOC);applyPersonal(KOC.pers);AK.state.program='ok';AK.state.progErr=''}
+    catch(e){AK.state.program='fail';AK.state.progErr=String(e&&e.message||e)}
     akRender();kocEx();loadSynced();renderKoc();return}
   try{const [p,ex]=await Promise.all([g('program.json'),g('exercises.json')]);if(!p||!p.plans)throw new Error('program');
     const [s,rep]=await Promise.all([g('status.json').catch(()=>null),g('report.json').catch(()=>null)]);KOC={p,ex,s,rep};LS.set('koc',KOC)}catch(e){}
