@@ -1051,10 +1051,12 @@ const ownLeft=()=>OWN.length-LS.get('os',[]).length;
 function startOwn(ids){
   openMenu(false);gen++;lesson=null;pz=null;mode='own';saved=null;redo=[];prac=-1;tries=0;ownIds=Array.isArray(ids)&&ids.length?ids:null;
   let c=null;
-  if(ownIds){const all=OWN.map((x,i)=>i).filter(i=>ownIds.includes(OWN[i].id)),due=all.filter(i=>srsDue(OWN[i].id));c=due.length?due:all;
-    const n=c.filter(i=>i!==owI);if(n.length)c=n}
+  const dt=akDoneSet();
+  if(ownIds){const all=OWN.map((x,i)=>i).filter(i=>ownIds.includes(OWN[i].id)&&!dt.has(OWN[i].id));
+    if(!all.length){blockDone(ownIds.length);return}
+    const due=all.filter(i=>srsDue(OWN[i].id));c=due.length?due:all}
   if(!c||!c.length){ownIds=null;const d=LS.get('os',[]);c=OWN.map((x,i)=>i).filter(i=>!d.includes(i)&&(!OWN[i].id||srsDue(OWN[i].id)));if(!c.length){LS.set('os',[]);c=OWN.map((x,i)=>i)}
-    const nw=c.filter(i=>i>=OWN0);if(nw.length)c=nw}
+    const nw=c.filter(i=>i>=OWN0);if(nw.length)c=nw;const nt=c.filter(i=>!dt.has(OWN[i].id)&&i!==owI);if(nt.length)c=nt}
   owI=c[Math.floor(Math.random()*c.length)];ow=Object.assign({},OWN[owI],{done:false,miss:false,h:false,sol:false,step:1,t0:Date.now()});
   G.load(ow.f);const me=G.turn(),pm=ow.ru&&ow.p?G.move(ow.p):null;if(!pm){G.load(ow.f);ow.step=2}
   user=G.turn();flip=ow.step===1;ann=[];sel=null;hintSq=null;arrows=[];busy=false;updMode();render();startPre();
@@ -1110,8 +1112,15 @@ function ownSol(){if(!ow||ow.done||busy)return;if(ow.step===1){ow.h=true;ownStep
 let hx=null,marks=new Set(),hangIds=null,crd=null,crdTimer=null;
 function hangPool(){return (KOC&&Array.isArray(KOC.ex)?KOC.ex:[]).filter(x=>x&&x.type==='korumasiz'&&x.fen&&Array.isArray(x.answer))}
 function modeReset(m){openMenu(false);gen++;lesson=null;pz=null;ow=null;mode=m;tries=0;arrows=[];hintSq=null;ann=[];sel=null;busy=false;if(crdTimer){clearInterval(crdTimer);crdTimer=null}document.body.dataset.x=m}
+function akDoneSet(){return new Set(akDoneToday().map(x=>x.ex))}/* bugün çözülenler: aynı soru aynı gün tekrar gelmesin */
+function blockDone(n){ownIds=null;hangIds=null;try{showTab('plan')}catch(e){}
+  let t=$('blkToast');if(!t){t=document.createElement('div');t.id='blkToast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;background:#2c4a1c;color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.35)';document.body.appendChild(t)}
+  t.innerHTML=`<b>Blok tamamlandı.</b> Bu bloğun ${n} sorusunun hepsini bugün çözdün; sıradaki bloğa geç. Tekrarlar günü gelince ayrı blokta gelir.`;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true},6000)}
 function startHang(ids){modeReset('hang');marks=new Set();hangIds=Array.isArray(ids)&&ids.length?ids:null;
-  const P=hangPool();let c=hangIds?P.filter(x=>hangIds.includes(x.id)):P;const due=c.filter(x=>srsDue(x.id));if(due.length)c=due;
+  const P=hangPool(),dt=akDoneSet();let c;
+  if(hangIds){c=P.filter(x=>hangIds.includes(x.id)&&!dt.has(x.id));if(!c.length){hx=null;updMode();blockDone(hangIds.length);return}}
+  else{c=P;const nt=c.filter(x=>!dt.has(x.id));if(nt.length)c=nt}
+  const due=c.filter(x=>srsDue(x.id));if(due.length)c=due;
   if(hx&&c.length>1)c=c.filter(x=>x.id!==hx.id);
   if(!c.length){hx=null;updMode();feedback(null,['Henüz korumasız taş sorusu yok.','Ajanlar gece oyunlarından üretecek.'],'Korumasız taş');return}
   hx=Object.assign({},c[Math.floor(Math.random()*c.length)],{t0:Date.now(),done:false,tries:0,sol:false,show:null});
