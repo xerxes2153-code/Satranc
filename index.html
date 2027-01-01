@@ -469,10 +469,37 @@ details.card summary::after{content:'+';color:var(--mute)}details.card[open] sum
 #akd .ch{position:relative}#akd .ch svg{width:100%;height:auto;display:block;touch-action:none}#akd .tip{position:absolute;top:0;font-size:12px;background:var(--card2);border-radius:8px;padding:3px 7px;pointer-events:none;white-space:nowrap}
 #akd .rv{margin-top:8px;width:100%;min-height:44px;border:0;border-radius:12px;background:var(--acc);color:#14210a;font-weight:700;font-size:15px}
 #koc button.bitti{background:var(--card2);color:var(--acc)}#koc li.rv{border-left:3px solid var(--acc);padding-left:8px}#koc .dn{font-size:12px;color:var(--acc);margin-left:6px}
+#nb{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}#nb[hidden]{display:none}
+#nb .nh small{display:block;font-size:13px;color:var(--mute)}#nb .nh h2{margin:2px 0 0;font-size:30px;font-weight:800;letter-spacing:-.5px}
+#nb .nc{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#nb .row{display:flex;justify-content:space-between;align-items:center;gap:10px}#nb .mu{color:var(--mute);font-size:13px}
+#nb .big{font-size:40px;font-weight:800;line-height:1;letter-spacing:-1px}#nb .tr{font-size:12px;font-weight:700;color:var(--acc)}#nb .tr.up{color:#d9826f}
+#nb svg.ch{display:block;width:100%;height:60px;margin-top:8px}#nb svg.ch path{stroke-dasharray:400;stroke-dashoffset:400;animation:nbDraw 1s .15s ease-out forwards}
+@keyframes nbDraw{to{stroke-dashoffset:0}}@keyframes nbGrow{from{transform:scaleX(0)}}@keyframes nbIn{from{opacity:0;transform:translateY(8px)}}
+#nb .nc,#nb .nx,#nb .nbk{animation:nbIn .35s ease-out both}
+#nb .sk{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 96px 34px;align-items:center;gap:10px;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;min-height:48px}
+#nb .sk:last-child{border-bottom:0}#nb .sk b{font-size:14px;font-weight:600}#nb .sk .v{font-weight:800;text-align:right}#nb .sk.weak .v{color:#d9826f}
+#nb .tk{height:8px;border-radius:4px;background:var(--card2);overflow:hidden}#nb .tk i{display:block;height:100%;border-radius:4px;background:var(--mute);transform-origin:left;animation:nbGrow .8s .2s cubic-bezier(.2,.8,.2,1) both}
+#nb .sk.weak .tk i{background:#d9826f}#nb .sk.good .tk i{background:var(--acc)}#nb .sk .na{grid-column:2/4;text-align:right;font-size:12px;color:var(--mute)}
+#nb .nx{display:flex;align-items:center;gap:14px;border:0;width:100%;text-align:left;background:#1a1f17;color:#f4f5f0;border-radius:20px;padding:16px;font:inherit;min-height:72px}
+#nb .nx small{display:block;font-size:12px;color:#b9c2b1}#nb .nx strong{display:block;font-size:19px;margin-top:3px}#nb .nx span.go{width:44px;height:44px;border-radius:50%;background:#9bd35a;color:#11200a;display:flex;align-items:center;justify-content:center;flex:none}
+#nb .nx:active,#nb .nbk:active,#nb .sk:active{transform:scale(.98)}
+#nb .pg{height:8px;border-radius:4px;background:var(--card2);overflow:hidden;margin-top:10px}#nb .pg i{display:block;height:100%;background:var(--acc);border-radius:4px;transform-origin:left;animation:nbGrow .8s cubic-bezier(.2,.8,.2,1) both}
+#nb .dur{display:flex;gap:6px}#nb .dur button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:6px 10px;font:600 13px inherit;min-height:36px}#nb .dur button[aria-pressed=true]{background:var(--acc);color:#14210a;border-color:var(--acc)}
+#nb .nbk{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;text-align:left;min-height:52px;margin-top:8px}
+#nb .nbk .d{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center}#nb .nbk.done .d{background:var(--acc);border-color:var(--acc);color:#14210a}
+#nb .nbk b{flex:1;font-weight:500;font-size:15px}#nb .nbk .p{font-size:13px;font-weight:600;color:var(--mute)}#nb .nbk.done .p{color:var(--acc)}#nb .nbk.rv b::after{content:' · tekrar';color:var(--mute);font-weight:400;font-size:13px}
+#nbSheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}#nbSheet[hidden]{display:none}
+#nbSheet>div{background:var(--bg);width:100%;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));animation:nbUp .3s cubic-bezier(.2,.8,.2,1)}@keyframes nbUp{from{transform:translateY(100%)}}
+#nbSheet h3{margin:4px 0 0;font-size:28px;font-weight:800}#nbSheet .sc{font-size:48px;font-weight:800;line-height:1}#nbSheet table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}#nbSheet td,#nbSheet th{padding:9px 4px;text-align:right;border-top:1px solid var(--line)}#nbSheet td:first-child,#nbSheet th:first-child{text-align:left}#nbSheet th{color:var(--mute);font-weight:500}
+#nbSheet .act{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--acc);color:#14210a;font-weight:700;font-size:16px;margin-top:14px}#nbSheet .x{float:right;width:44px;height:44px;border:0;border-radius:50%;background:var(--card2);color:var(--ink);font-size:20px}
+@media (prefers-reduced-motion:reduce){#nb *,#nbSheet>div{animation:none!important}#nb svg.ch path{stroke-dashoffset:0}}
 </style>
 <section id="vPlan" class="view" hidden>
  <p id="akSync" class="aks" role="status" aria-live="polite"></p>
  <p id="akWarn" class="kw" role="alert" hidden></p>
+ <div id="nb" hidden></div>
+ <div id="nbSheet" hidden role="dialog" aria-modal="true" aria-label="Beceri ayrıntısı"><div></div></div>
  <div class="card" id="akd"></div>
  <div class="card" id="koc" hidden></div>
  <div class="card" id="xtra"><h2 style="font-size:17px;margin:0 0 6px">Görme çalışmaları</h2>
@@ -493,6 +520,7 @@ details.card summary::after{content:'+';color:var(--mute)}details.card[open] sum
   <h2>Ayarlar</h2>
   <label class="fl">Tahta<select id="stBoard"><option value="wood">Ahşap</option><option value="green">Yeşil</option><option value="blue">Mavi</option></select></label>
   <label class="fl">Görünüm<select id="stUi"><option value="dark">Koyu</option><option value="light">Açık</option></select></label>
+  <label class="fl">Ana ekran<select id="stHome"><option value="yeni">Yeni (Gelişim)</option><option value="klasik">Klasik</option></select></label>
   <label class="fl">Hamle gösterimi<select id="stNt"><option value="fig">Taş simgeli</option><option value="txt">Harfli (Nf3)</option></select></label>
   <label class="fl sw">Ses efektleri<input type="checkbox" id="stSnd" checked></label>
   <h3 style="margin:14px 0 6px;font-size:15px">Yedekle ve taşı</h3>
@@ -1425,7 +1453,42 @@ function akChart(sk){const H=KOC&&KOC.hist&&Array.isArray(KOC.hist.days)?KOC.his
 function akWin(s){const w=s&&s.windows||{},g=['tum','3+0','5+0'];const cell=m=>!m||!m.n?'–':(m.score!=null?m.score:'?')+`<span class="mu"> (${m.n})</span>`;
   return `<table><tr><th>Dönem</th>${g.map(k=>`<th>${k==='tum'?'Tümü':k}</th>`).join('')}</tr>${['7','14','30'].map(d=>`<tr><td>Son ${d} gün</td>${g.map(k=>`<td>${cell((w[d]||{})[k])}</td>`).join('')}</tr>`).join('')}</table>
   <p class="mu" style="font-size:12px;margin:4px 0 0">Puan (örnek sayısı). “?”: 5'ten az örnek, karar verilmedi.</p>`}
-function renderAkd(){const el=$('akd');if(!el)return;const S=KOC&&KOC.skills&&KOC.skills.version===2?KOC.skills:null,P=KOC&&KOC.p,M=KOC&&KOC.mem||null;
+
+// ---- Yeni ana ekran (Figma B tasarımı) ----
+const NBS=['korumasiz','taktik_firsat','cezalandirma','kazanc_bitir','orta_oyun','koordinat'];
+const NBN={korumasiz:'Korumasız taşlar',taktik_firsat:'Taktik fırsatlar',cezalandirma:'Cezalandırma',kazanc_bitir:'Kazanılmışı bitirme',orta_oyun:'Orta oyun',koordinat:'Koordinat'};
+const nbOn=()=>LS.get('anaEkran','yeni')!=='klasik';
+function nbBlockState(b,dd){const n=(b.ids||[]).length,k=b.kind==='coords'?Math.min(1,dd.filter(x=>x.t==='koordinat').length):dd.filter(x=>(b.ids||[]).includes(x.ex)).length;return {n:b.kind==='coords'?1:n,k,done:b.kind==='coords'?k>=1:(n>0&&k>=n)}}
+function renderNB(){const el=$('nb');if(!el)return;const on=nbOn();el.hidden=!on;['akd','xtra'].forEach(i=>{const x=$(i);if(x)x.style.display=on?'none':''});const kc=$('koc');if(kc)kc.style.display=on?'none':'';
+  if(!on)return;const S=KOC&&KOC.skills&&KOC.skills.version===2?KOC.skills:null,pl=kocPlan(),dd=akDoneToday();
+  const st=pl.map(b=>nbBlockState(b,dd)),tot=st.reduce((a,x)=>a+x.n,0),cur=st.reduce((a,x)=>a+Math.min(x.k,x.n),0);
+  const nextI=pl.findIndex((b,i)=>!st[i].done&&(b.kind==='coords'||(b.ids||[]).length));
+  let h=`<div class="nh"><small>${S?'Son 30 gün · 5+0 oyunların':esc(new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'}))}</small><h2>Gelişimin</h2></div>`;
+  if(S&&S.bpg){const b=S.bpg,v=[b['30'],b['14'],b['7']].map(x=>x&&x.value);if(v.every(x=>x!=null)){const mx=Math.max(...v),mn=Math.min(...v),y=x=>mx===mn?30:8+44*(mx-x)/(mx-mn),down=v[2]<v[0];
+    h+=`<div class="nc"><div class="row"><span class="mu">Oyun başına ciddi hata</span><span class="tr${down?'':' up'}">${down?'düşüyor':'yükseliyor'}</span></div>
+    <div class="row" style="justify-content:flex-start;align-items:flex-end;gap:14px;margin-top:6px"><span class="big">${String(v[2]).replace('.',',')}</span><span class="mu">son 7 gün · 30 günde ${String(v[0]).replace('.',',')}</span></div>
+    <svg class="ch" viewBox="0 0 326 60" preserveAspectRatio="none" role="img" aria-label="Oyun başına ciddi hata: 30 gün ${v[0]}, 14 gün ${v[1]}, 7 gün ${v[2]}"><path d="M8 ${y(v[0])} L163 ${y(v[1])} L318 ${y(v[2])}" fill="none" stroke="${down?'var(--acc)':'#d9826f'}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${[[8,v[0]],[163,v[1]],[318,v[2]]].map(([x,q])=>`<circle cx="${x}" cy="${y(q)}" r="4" fill="${down?'var(--acc)':'#d9826f'}"/>`).join('')}</svg>
+    <div class="row mu" style="font-size:11px"><span>30 gün · ${String(v[0]).replace('.',',')}</span><span>14 gün · ${String(v[1]).replace('.',',')}</span><span>7 gün · ${String(v[2]).replace('.',',')}</span></div></div>`}}
+  if(S){const sk=S.skills||{};h+=`<div class="nc" style="padding:4px 16px">`+NBS.map(k=>{const x=sk[k]||{},sc=x.score,cls=x.status==='zayif'?'weak':x.status==='guclu'?'good':'';
+      return `<button class="sk ${cls}" data-sk="${k}" aria-label="${esc(NBN[k])} ayrıntısı"><b>${esc(NBN[k])}</b>${sc==null?`<span class="na">veri yetersiz</span>`:`<span class="tk"><i style="width:${sc}%"></i></span><span class="v">${sc}</span>`}</button>`}).join('')+`</div>`}
+  else h+=`<div class="nc"><p class="mu" style="margin:0">Beceri ölçümü akademi bağlantısı kurulunca görünür (Ayarlar › Akademi bağlantısı).</p></div>`;
+  if(nextI>=0){const b=pl[nextI],x=st[nextI];h+=`<button class="nx" id="nbGo"><span style="flex:1;min-width:0"><small>Bugünkü program · ${cur}/${tot} soru</small><strong>Sıradaki: ${esc(b.title)}</strong></span><span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span></button>`}
+  else if(pl.length)h+=`<div class="nc"><strong>Bugünkü programın bitti.</strong><p class="mu" style="margin:4px 0 0">Yarın sabah yeni sorular gelecek. İstersen Bulmaca sekmesinden serbest çalış.</p></div>`;
+  if(pl.length){const d=LS.get('kocDur',45);h+=`<div class="nc"><div class="row"><strong>Bugün</strong><span class="dur">${[20,45,90].map(m=>`<button data-dur="${m}" aria-pressed="${+d===m}">${m} dk</button>`).join('')}</span></div>
+    <div class="row" style="margin-top:10px"><span class="mu">Günün ilerlemesi</span><strong>${cur} / ${tot} soru</strong></div><div class="pg"><i style="width:${tot?Math.round(100*cur/tot):0}%"></i></div></div>`;
+    h+=`<div>`+pl.map((b,i)=>{const x=st[i];return `<button class="nbk${x.done?' done':''}${b.review?' rv':''}" data-b="${i}"><span class="d">${x.done?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':''}</span><b>${esc(b.title)}</b><span class="p">${x.done?'Bitti':Math.min(x.k,x.n)+'/'+x.n}</span></button>`}).join('')+`</div>`}
+  el.innerHTML=h}
+function nbSheet(k){const S=KOC&&KOC.skills,x=S&&S.skills&&S.skills[k];if(!x)return;const sh=$('nbSheet'),w=x.windows||{},g=['tum','3+0','5+0'];
+  const cell=m=>!m||!m.n?'–':(m.score!=null?m.score:'?');
+  const tbl=k==='koordinat'?'':`<table><tr><th>Dönem</th><th>Tümü</th><th>3+0</th><th>5+0</th></tr>${['7','14','30'].map(d=>`<tr><td>Son ${d} gün</td>${g.map(q=>`<td>${cell((w[d]||{})[q])}</td>`).join('')}</tr>`).join('')}</table><p class="mu" style="font-size:12px">“?”: 5 örnekten az, karar verilmedi.</p>`;
+  const stn={zayif:'Zayıf alan',orta:'Gelişmekte',guclu:'Güçlü alan',yetersiz:'Yetersiz veri'}[x.status]||'';
+  sh.firstElementChild.innerHTML=`<button class="x" aria-label="Kapat">×</button><p class="mu" style="margin:6px 0 0">${stn} · ${x.n||0} örnek</p><h3>${esc(NBN[k])}</h3>
+   <div class="nc" style="margin-top:12px;background:var(--card);border-radius:20px;padding:16px"><span class="sc" style="color:${x.status==='zayif'?'#d9826f':'var(--ink)'}">${x.score==null?'–':x.score}</span> <span class="mu">/ 100</span>
+   <p class="mu" style="margin:8px 0 0">Puan, son 30 günde 5+0 oyunlarından ve ilk kez çözdüğün sorulardan hesaplanır. 60 altı zayıf, 80 üstü güçlü.</p></div>${tbl}
+   <button class="act" id="nbWork">Bu beceriyi çalış</button>`;
+  sh.hidden=false;sh.querySelector('.x').onclick=()=>sh.hidden=true;sh.onclick=e=>{if(e.target===sh)sh.hidden=true};
+  $('nbWork').onclick=()=>{sh.hidden=true;const b=kocPlan().find(b=>b.skill===k&&!b.review);if(b)kocGo(b);else if(k==='korumasiz')startHang();else if(k==='koordinat')startCrd('square');else startOwn()}}
+function renderAkd(){try{renderNB()}catch(e){}const el=$('akd');if(!el)return;const S=KOC&&KOC.skills&&KOC.skills.version===2?KOC.skills:null,P=KOC&&KOC.p,M=KOC&&KOC.mem||null;
   const pl=kocPlan(),ids=new Set(pl.flatMap(b=>b.ids||[])),done=akDoneToday(),dn=done.filter(x=>ids.has(x.ex)).length,tot=ids.size;
   const crdB=pl.filter(b=>b.kind==='coords').length,crdD=Math.min(crdB,done.filter(x=>x.t==='koordinat').length);
   const all=tot+crdB,cur=dn+crdD,pct=all?Math.round(100*cur/all):0;
@@ -1465,6 +1528,12 @@ function applyPersonal(p){if(!p||typeof p!=='object')return;const own=Array.isAr
   for(const o of Array.isArray(p.rep)?p.rep:[])if(o&&o.n&&o.m)OP.push(Object.assign({},o,{r:1,a:o.m.split(' '),x:String(o.x||o.m).split(' '),s:o.s||'w'}));
   PERS_ON=true;fillOpen();if(typeof renderLearn==='function')renderLearn();
   const f=$('find');if(f){const L=Array.isArray(p.find)?p.find:[];f.hidden=!L.length;f.innerHTML=L.length?`<h2>Oyunlarından çıkanlar</h2><ul style="padding-left:18px;margin:0">${L.map(x=>`<li>${esc(String(x).replace(/<[^>]*>/g,''))}</li>`).join('')}</ul>${p.find_note?`<p class="mu" style="margin:8px 0 0;font-size:13px">${esc(p.find_note)}</p>`:''}`:''}}
+
+$('nb').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.sk)return nbSheet(t.dataset.sk);if(t.dataset.dur){LS.set('kocDur',+t.dataset.dur);return renderKoc()}
+  if(t.id==='nbGo'){const pl=kocPlan(),dd=akDoneToday(),i=pl.findIndex(b=>!nbBlockState(b,dd).done&&(b.kind==='coords'||(b.ids||[]).length));if(i>=0)kocGo(pl[i]);return}
+  if(t.dataset.b!=null)kocGo(kocPlan()[+t.dataset.b])});
+{const h=$('stHome');if(h){h.value=nbOn()?'yeni':'klasik';h.onchange=()=>{LS.set('anaEkran',h.value);renderKoc()}}}
 window.PERST={own:()=>OWN0,rep:()=>OP.filter(o=>o.r).length};// test kancası
 async function loadKoc(){const g=async n=>{const r=await fetch('data/'+n,{cache:'no-store'});if(!r.ok)throw new Error(n);return r.json()};
   const url=String(LS.get('akUrl','')).replace(/\/+$/,''),key=LS.get('akKey','');
